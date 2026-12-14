@@ -55,11 +55,11 @@ recomendado, `/nuevo-estudio` y `hrsh` te lo dicen y te dejan elegir **Ya lo cam
 | 3 | Pulsa **Instalar** en cada botón (uno por cada cosa) | — (cada `winget install` ya es tu sí) |
 | 4 | En la página de GitHub que se abre, pega el código que te da Claude y pulsa **Authorize** | `gh auth login --hostname github.com --git-protocol https --web` |
 | 4b | Si Claude dice que no tienes acceso: pide acceso a Percy y luego escribe **sigue con la instalación de hrsh** | `gh repo view psotob91/health-research-study-harness` (si falla, pide acceso a Percy) |
-| 5 | Plugins: pulsa **Instalar** | `claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.5-beta" --scope user`, luego `claude plugin install hrsh-core@hrsh --scope user` (y `hrsh-protocol@hrsh`, `hrsh-methods@hrsh`) |
+| 5 | Plugins: pulsa **Instalar** | `claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.6-beta" --scope user`, luego `claude plugin install hrsh-core@hrsh --scope user` (y `hrsh-protocol@hrsh`, `hrsh-methods@hrsh`) |
 | 6 | ¿Citas vivas? Pulsa **Quiero citas vivas con Zotero** o **Seguir sin Zotero** | `winget install --id DigitalScholar.Zotero -e --source winget` (opcional) |
 | 7 | Claude responde con una tabla y **«listo»**. Abre una sesión nueva | `claude plugin list` (deben salir los tres plugins) y abre una sesión nueva de Claude Code |
 
-La versión del marketplace (`#v0.4.5-beta`) la fija `INSTALAR.md`. Con prompts no necesitas saberla.
+La versión del marketplace (`#v0.4.6-beta`) la fija `INSTALAR.md`. Con prompts no necesitas saberla.
 
 ## B. Ya instalado: empezar un estudio nuevo
 
