@@ -55,11 +55,11 @@ recomendado, `/nuevo-estudio` y `hrsh` te lo dicen y te dejan elegir **Ya lo cam
 | 3 | Pulsa **Instalar** en cada botón (uno por cada cosa) | — (cada `winget install` ya es tu sí) |
 | 4 | En la página de GitHub que se abre, pega el código que te da Claude y pulsa **Authorize** | `gh auth login --hostname github.com --git-protocol https --web` |
 | 4b | Si Claude dice que no tienes acceso: pide acceso a Percy y luego escribe **sigue con la instalación de hrsh** | `gh repo view psotob91/health-research-study-harness` (si falla, pide acceso a Percy) |
-| 5 | Plugins: pulsa **Instalar** | `claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.3-beta" --scope user`, luego `claude plugin install hrsh-core@hrsh --scope user` (y `hrsh-protocol@hrsh`, `hrsh-methods@hrsh`) |
+| 5 | Plugins: pulsa **Instalar** | `claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.4-beta" --scope user`, luego `claude plugin install hrsh-core@hrsh --scope user` (y `hrsh-protocol@hrsh`, `hrsh-methods@hrsh`) |
 | 6 | ¿Citas vivas? Pulsa **Quiero citas vivas con Zotero** o **Seguir sin Zotero** | `winget install --id DigitalScholar.Zotero -e --source winget` (opcional) |
 | 7 | Claude responde con una tabla y **«listo»**. Abre una sesión nueva | `claude plugin list` (deben salir los tres plugins) y abre una sesión nueva de Claude Code |
 
-La versión del marketplace (`#v0.4.3-beta`) la fija `INSTALAR.md`. Con prompts no necesitas saberla.
+La versión del marketplace (`#v0.4.4-beta`) la fija `INSTALAR.md`. Con prompts no necesitas saberla.
 
 ## B. Ya instalado: empezar un estudio nuevo
 
@@ -126,6 +126,23 @@ escribe **continuar** y Claude te dice en qué etapa estás y qué sigue (`/prot
 («nuevo estudio») en `plugins/hrsh-core/evals/`; pasaron el 2026-12-13 (sonnet, 1 corrida cada uno). `/decisiones`
 es solo con barra (alias); sin barra activa la skill canónica `decisions`, que entiende «revisa mis decisiones» y «ya
 decidí».
+
+## Cuándo usar /compact, /clear, /resume y /rewind
+
+Regla simple: **al cambiar de etapa, sesión nueva o `/clear`, no `/compact`** (cada etapa usa otro modelo). Dentro de
+una etapa, la línea de estado del estudio (abajo en Claude Code) muestra la etapa, el siguiente paso y el % de contexto,
+y te sugiere `/compact` con su foco cuando pasa de ~70 %. Al abrir un estudio, y cada vez que cierra una etapa, Claude
+muestra «Dónde estás» y «Siguiente paso»: el prompt para copiar, la carpeta, el modelo y el esfuerzo.
+
+| Si… | Usa | Por qué |
+|---|---|---|
+| Cambias de etapa (el bloque «Siguiente paso» dice «sesión nueva») | `/clear o una sesión nueva` | Cada etapa usa otro modelo y arranca leyendo solo ESTADO.md; un resumen de la etapa anterior estorba. |
+| Dentro de una etapa, la línea de estado pasa de ~70 % de contexto | `/compact <foco> (la línea te dice el foco)` | Resume la conversación y conserva lo de esta etapa; sigues con el mismo modelo. |
+| Quieres volver a una conversación anterior de la misma etapa | `/resume` | Retoma esa conversación tal como quedó. |
+| Claude tomó un camino equivocado en esta sesión | `/rewind (o Esc dos veces)` | Vuelve a un punto anterior de la conversación y, si quieres, deshace los cambios de archivos de Claude. |
+
+El mismo manual, con los flujogramas en dos columnas, está como artefacto «Manual hrsh» (uno por versión del arnés;
+su enlace sale al abrir un estudio). Se arma con `uv run --python 3.12 --script tools/build_manual_artifact.py`.
 
 ## Reglas que siempre se cumplen
 - Nada se instala sin que pulses un **sí** por cada cosa.
