@@ -35,14 +35,19 @@ Estos pasos instalan en **la computadora Windows de la persona**. Comprueba que 
 en su Windows (por ejemplo, tu entorno es Linux o un sandbox remoto), **detente**: di que esta instalación no se puede
 hacer desde aquí y que debe abrir Claude Code en su equipo (o pedir ayuda a Percy). No marques «listo» en ese caso.
 
-## 1. Herramientas: git, uv y gh
+## 1. Herramientas: git, uv, gh y Python
 
-Comprueba cada una (`git --version`, `uv --version`, `gh --version`). Para las que falten:
+Comprueba cada una (`git --version`, `uv --version`, `gh --version`, `python --version`). Python debe ser **3.10 o
+más**: los guardas del arnés (rutas protegidas, secretos, descargas, exportación), el chequeo de arranque, el «siguiente
+paso» y la barra de estado se ejecutan con `python`, y sin él no protegen ni guían y nadie lo ve (decisión F1-131).
+Si `python --version` dice que no se encontró Python, abre Microsoft Store o da una versión menor que 3.10, cuenta como
+que falta. Para las que falten:
 
 ```powershell
 winget install --id Git.Git -e --source winget
 winget install --id astral-sh.uv -e --source winget
 winget install --id GitHub.cli -e --source winget
+winget install --id Python.Python.3.12 -e --source winget
 ```
 
 Tras instalar, **abre una terminal nueva** (o actualiza el PATH de la sesión) y repite la comprobación. Si `winget`
@@ -78,11 +83,11 @@ instalación de hrsh*». Detente aquí y no digas «listo».
 ## 3. Marketplace del arnés (nivel usuario, versión fija)
 
 ```powershell
-claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.4-beta" --scope user
+claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.5-beta" --scope user
 claude plugin marketplace list --json
 ```
 
-Comprobación: la lista muestra `hrsh` con `"ref": "v0.4.4-beta"`. El sufijo `#<tag>` fija la versión (sin él, la CLI
+Comprobación: la lista muestra `hrsh` con `"ref": "v0.4.5-beta"`. El sufijo `#<tag>` fija la versión (sin él, la CLI
 sigue `main`). *Verificado* el 2026-12-13 con `claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.0-beta"`
 en una configuración aislada: clona con `(ref: v0.4.0-beta)` y `marketplace list --json` muestra `ref`. Si `hrsh` ya
 estaba con otro ref, quítalo antes (`claude plugin marketplace remove hrsh`) y vuelve a añadirlo.
@@ -96,7 +101,7 @@ claude plugin install hrsh-methods@hrsh --scope user
 claude plugin list
 ```
 
-Comprobación: `hrsh-core`, `hrsh-protocol` y `hrsh-methods` aparecen habilitados con versión 0.4.4. `hrsh-methods`
+Comprobación: `hrsh-core`, `hrsh-protocol` y `hrsh-methods` aparecen habilitados con versión 0.4.5. `hrsh-methods`
 trae `/factibilidad`, diseño causal, encuestas complejas y tamaño de muestra.
 
 ## 4b. Catálogo de la ENDES (para `/factibilidad`)
@@ -144,7 +149,7 @@ el del manifiesto: si coincide, es la misma edición que usó el catálogo; si n
 ### Si `claude plugin ...` falla desde tu shell
 
 Prueba primero `claude --version`. Si el comando no existe o falla, la vía nativa más simple es la de Claude Code mismo:
-pide a la persona que escriba en el chat, una línea cada vez, `/plugin marketplace add psotob91/health-research-study-harness#v0.4.4-beta`
+pide a la persona que escriba en el chat, una línea cada vez, `/plugin marketplace add psotob91/health-research-study-harness#v0.4.5-beta`
 y luego `/plugin install hrsh-core@hrsh`, `/plugin install hrsh-protocol@hrsh` y `/plugin install hrsh-methods@hrsh`
 (alcance de usuario). Es lo único que
 debe escribir. *Verificado* en la [documentación de Claude Code](https://code.claude.com/docs/en/discover-plugins):
@@ -154,13 +159,13 @@ el repo privado se clone con la sesión de `gh` ya iniciada (si pide credenciale
 ## 5. Prueba final
 
 ```powershell
-git --version; uv --version; gh --version | Select-Object -First 1; gh auth status
+git --version; uv --version; gh --version | Select-Object -First 1; python --version; gh auth status
 claude plugin marketplace list --json; claude plugin list
 Test-Path "$env:USERPROFILE\.hrsh\pe-inei-endes\catalog\availability.csv"
 ```
 
-Responde con una tabla de una línea por elemento (git, uv, gh, sesión gh, acceso al repo del arnés, marketplace hrsh
-con ref v0.4.4-beta, hrsh-core, hrsh-protocol, hrsh-methods, catálogo ENDES) y ✔ o ✘ con el mensaje de error; el
+Responde con una tabla de una línea por elemento (git, uv, gh, Python 3.10 o más, sesión gh, acceso al repo del arnés, marketplace hrsh
+con ref v0.4.5-beta, hrsh-core, hrsh-protocol, hrsh-methods, catálogo ENDES) y ✔ o ✘ con el mensaje de error; el
 catálogo sin acceso va como «pendiente: pedir acceso a Percy», no como ✘. Si todo está en ✔, termina con **«listo»**, y recuerda que los plugins se cargan
 al abrir una sesión nueva de Claude: dile «abre una sesión nueva, elige **Opus 5.5 · esfuerzo high** en la fila bajo
 el cuadro de mensaje y escribe *nuevo estudio* (o *hrsh* para el menú)». Si algo

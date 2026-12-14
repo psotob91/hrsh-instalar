@@ -55,11 +55,11 @@ recomendado, `/nuevo-estudio` y `hrsh` te lo dicen y te dejan elegir **Ya lo cam
 | 3 | Pulsa **Instalar** en cada botón (uno por cada cosa) | — (cada `winget install` ya es tu sí) |
 | 4 | En la página de GitHub que se abre, pega el código que te da Claude y pulsa **Authorize** | `gh auth login --hostname github.com --git-protocol https --web` |
 | 4b | Si Claude dice que no tienes acceso: pide acceso a Percy y luego escribe **sigue con la instalación de hrsh** | `gh repo view psotob91/health-research-study-harness` (si falla, pide acceso a Percy) |
-| 5 | Plugins: pulsa **Instalar** | `claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.4-beta" --scope user`, luego `claude plugin install hrsh-core@hrsh --scope user` (y `hrsh-protocol@hrsh`, `hrsh-methods@hrsh`) |
+| 5 | Plugins: pulsa **Instalar** | `claude plugin marketplace add "psotob91/health-research-study-harness#v0.4.5-beta" --scope user`, luego `claude plugin install hrsh-core@hrsh --scope user` (y `hrsh-protocol@hrsh`, `hrsh-methods@hrsh`) |
 | 6 | ¿Citas vivas? Pulsa **Quiero citas vivas con Zotero** o **Seguir sin Zotero** | `winget install --id DigitalScholar.Zotero -e --source winget` (opcional) |
 | 7 | Claude responde con una tabla y **«listo»**. Abre una sesión nueva | `claude plugin list` (deben salir los tres plugins) y abre una sesión nueva de Claude Code |
 
-La versión del marketplace (`#v0.4.4-beta`) la fija `INSTALAR.md`. Con prompts no necesitas saberla.
+La versión del marketplace (`#v0.4.5-beta`) la fija `INSTALAR.md`. Con prompts no necesitas saberla.
 
 ## B. Ya instalado: empezar un estudio nuevo
 
@@ -91,9 +91,9 @@ escribe **continuar** y Claude te dice en qué etapa estás y qué sigue (`/prot
 | Etapa (carpeta) | Con prompts (chat) | Con comandos (chat) |
 |---|---|---|
 | Brief y factibilidad (`00_brief`) | **¿es factible mi pregunta con la ENDES?** | `/factibilidad` |
-| Pregunta y estimando (`01_question`) · **puerta** | **define la pregunta y el estimando**; luego **revisa mis decisiones** | `/causal-design`; luego `/decisiones sync` y `/decisiones aprobar` |
+| Pregunta y estimando (`01_question`) · **puerta** | **define la pregunta y el estimando**; luego **revisa mis decisiones** y, para aprobar, escribe tú **/aprobar G-question** | `/causal-design`; luego `/decisiones sync` y escribe tú `/aprobar G-question` |
 | Evidencia (`02_evidence`) | **ingresa estas fuentes** | `/source-ingest` |
-| Diseño y SAP (`03_design`) · **puerta** | **arma el diseño, el SAP y la muestra**; luego **revisa mis decisiones** | `/causal-design`, `/sample-size`, `/complex-surveys`; luego `/decisiones sync` |
+| Diseño y SAP (`03_design`) · **puerta** | **arma el diseño, el SAP y la muestra**; luego **revisa mis decisiones** y, para aprobar, escribe tú **/aprobar G-design** | `/causal-design`, `/sample-size`, `/complex-surveys`; luego `/decisiones sync` y escribe tú `/aprobar G-design` |
 | Protocolo (`04_protocol`) | **redacta el protocolo** | `/protocol`, `/writing`, `/methods-writing` |
 | Evaluación (`05_evaluation`) | **evalúa el protocolo** | `/protocol siguiente` (usa el agente `methods-evaluator`) |
 | Cierre y exportación (`06_export`) | **haz el cierre de redacción**; luego **exporta el protocolo a Word** | `/cierre-redaccion`; luego `/protocol exportar` (`hrsh-export-ensap`) |
@@ -106,7 +106,7 @@ escribe **continuar** y Claude te dice en qué etapa estás y qué sigue (`/prot
 | tu cuenta no ve el repo del arnés | pedir acceso a Percy y escribir **sigue con la instalación de hrsh** | la comprobación de acceso (A) |
 | Zotero no está abierto | abrirlo y pulsar **Ya lo abrí** | comprobar Zotero (B) |
 | algún campo de tu idea quedó sin respuesta | responder con un valor, **No aplica** o **Aún no estoy seguro** | afinar los campos (B); los «no estoy seguro» se deciden antes de la puerta de pregunta y estimando |
-| una puerta humana (pregunta y estimando; diseño y SAP) no está aprobada | decidir en la página de `/decisiones` y aprobar en el chat | la etapa de la puerta; si **reabres** una decisión ya aprobada, a la etapa que afecta (C) |
+| una puerta humana (pregunta y estimando; diseño y SAP) no está aprobada | decidir en la página de `/decisiones` y aprobar escribiendo en el chat `/aprobar G-question` o `/aprobar G-design` | la etapa de la puerta; si **reabres** una decisión ya aprobada, a la etapa que afecta (C) |
 | cambia algo del protocolo ya aprobado | `/deviate` (o **registra este cambio del protocolo**) | el protocolo (C) |
 | el auditor del cierre de redacción bloquea | corregir lo que señala | otra ronda de `/cierre-redaccion` (C) |
 | hay citas sin verificar al exportar | el agente `citation-verifier` (**verifica las citas**) | exportar de nuevo (C) |
